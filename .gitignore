@@ -1,0 +1,53 @@
+# Explicit public file list. Add new assets here before staging them.
+*
+!/.gitignore
+!/README.md
+
+# Deployment and checks
+!/.github/
+!/.github/workflows/
+!/.github/workflows/deploy.yml
+!/.github/scripts/
+!/.github/scripts/check-site.mjs
+
+# Pages and metadata
+!/site/
+!/site/index.html
+!/site/ua/
+!/site/ua/index.html
+!/site/404.html
+!/site/favicon.svg
+!/site/robots.txt
+!/site/sitemap.xml
+!/site/preview-en.jpg
+!/site/preview-uk.jpg
+
+# Layout and animation
+!/site/hero.css
+!/site/boot.js
+!/site/site.js
+!/site/orbit.js
+!/site/courier.js
+!/site/courier-start.webp
+!/site/courier-start-mobile.webp
+!/site/dunes.webp
+!/site/horizon.webp
+!/site/ice.webp
+!/site/ice-mobile.webp
+
+# Intro
+!/site/hyperdrive/
+!/site/hyperdrive/flight.css
+!/site/hyperdrive/flight.js
+!/site/hyperdrive/cockpit.webp
+!/site/hyperdrive/cockpit-mobile.webp
+!/site/hyperdrive/three/
+!/site/hyperdrive/three/scene.min.js
+!/site/hyperdrive/three/vendor/
+!/site/hyperdrive/three/vendor/LICENSE
+
+# Fonts
+!/site/oswald/
+!/site/oswald/LICENSE
+!/site/oswald/oswald-cyrillic-700-normal.woff2
+!/site/oswald/oswald-latin-700-normal.woff2

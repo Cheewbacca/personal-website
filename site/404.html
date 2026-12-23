@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>404 · Page not found · Ivan Tymoshenko</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/hero.css">
+  <style>
+    main {
+      position: relative;
+      min-height: 100svh;
+      overflow: clip;
+      display: grid;
+      justify-items: center;
+      align-content: center;
+      padding: 32px var(--edge) 30svh;
+      text-align: center;
+    }
+    main::before {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 36svh;
+      background: url("/ice.webp") center 26% / max(100%, 88svh) auto no-repeat;
+      mask-image: linear-gradient(transparent, black 24%);
+      pointer-events: none;
+    }
+    h1 {
+      position: relative;
+      font: 900 min(43vw, 35svh, 380px)/1 "Arial Black", Oswald, sans-serif;
+      color: var(--gold);
+      letter-spacing: -.035em;
+      padding-right: .035em;
+    }
+    @supports (-webkit-text-stroke: 1px black) {
+      h1 {
+        color: black;
+        -webkit-text-stroke: clamp(2px, .012em, 5px) var(--gold);
+      }
+    }
+    main::after {
+      content: "";
+      position: absolute;
+      bottom: 7svh;
+      right: 9%;
+      width: min(25vw, 34svh);
+      aspect-ratio: 1;
+      background: center / contain no-repeat url("/courier-start-mobile.webp");
+      rotate: -13deg;
+      filter: drop-shadow(0 10px 12px #0008);
+      pointer-events: none;
+    }
+    .role {
+      position: relative;
+      font-size: clamp(24px, 2.25vw, 44px);
+      margin: 16px 0 28px;
+    }
+    .contact-action { position: relative; }
+    @media (max-width: 860px) {
+      main::before { background-image: url("/ice-mobile.webp"); }
+    }
+    @media (max-aspect-ratio: 1/1) {
+      main::after { width: min(46vw, 31svh); right: 6%; bottom: 10svh; }
+    }
+    @media (max-height: 480px) {
+      main { padding-block: 12px 25svh; }
+      .role { margin: 6px 0 14px; }
+      main::after { right: 2%; }
+    }
+    @media (forced-colors: active) {
+      h1 { -webkit-text-stroke: 0; }
+      main::after, main::before { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <main>
+    <h1>404</h1>
+    <p class="role">Page not found</p>
+    <a class="contact-action" href="/">Back to homepage</a>
+  </main>
+  <script>
+    let language;
+    try { language = localStorage.getItem("site-language"); } catch {}
+    if (language !== "en" && language !== "uk") {
+      language = navigator.languages.map(tag => tag.toLowerCase().split("-")[0])
+        .find(code => code === "uk" || code === "en");
+    }
+    if (/^\/ua(?:\/|$)/.test(location.pathname) || language === "uk") {
+      document.documentElement.lang = "uk";
+      document.title = "404 · Сторінку не знайдено · Іван Тимошенко";
+      document.querySelector(".role").textContent = "Сторінку не знайдено";
+      const home = document.querySelector(".contact-action");
+      home.textContent = "На головну";
+      home.href = "/ua/";
+    }
+
+    const stars = document.getElementById("stars");
+    function drawStars() {
+      const ctx = stars.getContext("2d");
+      if (!ctx) return;
+      stars.width = stars.clientWidth;
+      stars.height = stars.clientHeight;
+      ctx.fillStyle = "white";
+      for (let i = 0; i < stars.width * stars.height / 1250; i++) {
+        ctx.globalAlpha = .2 + Math.random() * .8;
+        const size = .6 + Math.random() ** 4 * 1.6;
+        ctx.fillRect(Math.random() * stars.width, Math.random() * stars.height, size, size);
+      }
+    }
+    drawStars();
+    addEventListener("resize", drawStars);
+  </script>
+</body>
+</html>
