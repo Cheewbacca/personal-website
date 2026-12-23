@@ -16,17 +16,18 @@ let lastTime = 0;
 let width, height, hold;
 
 const sabers = document.querySelector(".sabers");
-const saberLinks = [];
-for (const source of document.querySelectorAll('.nav a:not([href="#contact"])')) {
-  const link = source.cloneNode(false);
+const saberLinks = chapters.slice(0, -1).map(section => {
+  const source = document.querySelector(`.nav a[href="#${section.id}"]`);
+  const link = document.createElement("a");
+  link.href = "#" + section.id;
   const label = document.createElement("span");
-  label.textContent = source.textContent;
+  label.textContent = (source ?? section.querySelector("h2")).textContent;
   link.append(label, document.createElement("i"));
   sabers?.append(link);
-  saberLinks.push(link);
   link.addEventListener("pointerenter", () => link.classList.remove("dismissed"));
   link.addEventListener("focus", () => link.classList.remove("dismissed"));
-}
+  return link;
+});
 
 let chapterTops = [];
 let currentChapter = -1;

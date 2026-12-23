@@ -119,7 +119,8 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline
   width: 50%;
   height: 3px;
   border-radius: 4px 0 0 4px;
-  background: #626e80;
+  background: #8393aa55;
+  box-shadow: inset 0 0 0 1px #afc4db33;
 }
 .sabers i::before {
   content: "";
