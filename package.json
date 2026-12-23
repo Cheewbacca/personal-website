@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "scripts": {
+    "capture": "node .github/scripts/capture.mjs"
+  },
+  "devDependencies": {
+    "@playwright/cli": "0.1.27"
+  }
+}
