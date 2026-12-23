@@ -15,6 +15,35 @@ let position = 0;
 let lastTime = 0;
 let width, height, hold;
 
+const sabers = document.querySelector(".sabers");
+const saberLinks = [];
+for (const source of document.querySelectorAll('.nav a:not([href="#contact"])')) {
+  const link = source.cloneNode(false);
+  const label = document.createElement("span");
+  label.textContent = source.textContent;
+  link.append(label, document.createElement("i"));
+  sabers?.append(link);
+  saberLinks.push(link);
+  link.addEventListener("pointerenter", () => link.classList.remove("dismissed"));
+  link.addEventListener("focus", () => link.classList.remove("dismissed"));
+}
+
+let chapterTops = [];
+let currentChapter = -1;
+function updateSabers() {
+  if (!sabers) return;
+  const middle = scrollY + height / 2;
+  const index = narrow.matches || flight ? -1 : chapterTops.findLastIndex(top => top <= middle);
+  if (currentChapter === index) return;
+  currentChapter = index;
+  sabers.hidden = index < 0 || index >= saberLinks.length;
+  for (const [i, link] of saberLinks.entries()) {
+    link.classList.toggle("lit", !sabers.hidden && i <= index);
+    if (i === index) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  }
+}
+
 function measure() {
   resetLaunch();
   width = document.documentElement.clientWidth;
@@ -25,6 +54,8 @@ function measure() {
   const desert = document.body.dataset.direction === "horizon";
   const top = document.querySelector(".header").offsetHeight;
   hold = chapters[0].offsetTop - opening.offsetHeight;
+  chapterTops = chapters.map(section => section.offsetTop);
+  updateSabers();
   const center = mobile || !desert
     ? top + art.offsetTop + art.offsetHeight * .50
     : height * .62;
@@ -48,7 +79,7 @@ function measure() {
   for (const [index, section] of chapters.entries()) {
     const left = section.classList.contains("right");
     waypoints.push({
-      scroll: section.offsetTop,
+      scroll: chapterTops[index],
       x: left ? (mobile ? .39 : .27) : (mobile ? .64 : .74),
       y: height * (mobile ? .795 : .52),
       scale: [1.08, .81, .94, .76, .95, .62][index],
@@ -118,6 +149,7 @@ function advance(time) {
 }
 
 addEventListener("scroll", () => {
+  updateSabers();
   if (frame || reduced.matches || flight) return;
   if (drag || animation) resetLaunch();
   lastTime = performance.now() - 12;
@@ -176,6 +208,7 @@ function launchShip() {
   cancelAnimationFrame(frame);
   drag = null;
   flight = { start: performance.now(), scroll: scrollY };
+  updateSabers();
   ship.classList.replace("ready", "flying");
   hint.textContent = "";
   const offset = power * Math.min(42, height * .04);
@@ -233,7 +266,10 @@ for (const type of ["pointercancel", "lostpointercapture"]) {
 }
 addEventListener("blur", abortPull);
 addEventListener("keydown", event => {
-  if (event.key === "Escape") abortPull();
+  if (event.key === "Escape") {
+    abortPull();
+    sabers?.querySelectorAll("a:hover, a:focus").forEach(link => link.classList.add("dismissed"));
+  }
 });
 ship.addEventListener("webglcontextlost", measure, true);
 ship.addEventListener("webglcontextrestored", () => requestAnimationFrame(measure), true);
