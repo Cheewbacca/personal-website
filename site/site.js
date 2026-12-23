@@ -13,6 +13,10 @@ if (!document.documentElement.classList.contains("redirecting")) {
   }
 
   document.addEventListener("focusin", ({ target }) => {
+    if (target.matches(".nav a:focus-visible") && matchMedia("(max-width: 860px)").matches) {
+      target.scrollIntoView({ block: "nearest", inline: "nearest" });
+      return;
+    }
     if (!target.matches("summary:focus-visible")) return;
     requestAnimationFrame(() => {
       if (target !== document.activeElement) return;
