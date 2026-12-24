@@ -1,7 +1,7 @@
 const ship = document.querySelector(".ship");
 const art = document.querySelector(".art");
 const opening = document.getElementById("top");
-const screenElement = opening.querySelector(".screen");
+const screenElement = document.querySelector(".screen");
 const chapters = [...document.querySelectorAll(".chapter")];
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const narrow = matchMedia("(max-width: 860px)");
@@ -31,13 +31,13 @@ const saberLinks = [opening, ...chapters].map(section => {
 });
 
 let chapterTops = [];
-let currentChapter = -1;
+let currentSaberIndex = -1;
 function updateSabers() {
   if (!sabers) return;
   const middle = scrollY + height / 2;
   const index = narrow.matches || flight ? -1 : chapterTops.findLastIndex(top => top <= middle) + 1;
-  if (currentChapter === index) return;
-  currentChapter = index;
+  if (currentSaberIndex === index) return;
+  currentSaberIndex = index;
   sabers.hidden = index <= 0 || index === saberLinks.length - 1;
   for (const [i, link] of saberLinks.entries()) {
     link.classList.toggle("lit", !sabers.hidden && i <= index);
