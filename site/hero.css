@@ -77,6 +77,85 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline
 }
 .nav, .languages, .actions { display: flex; align-items: center; }
 .nav { gap: clamp(12px, 2vw, 40px); }
+.sabers {
+  position: fixed;
+  z-index: 4;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(var(--edge), 110px);
+}
+.sabers a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: clamp(44px, 8.5vh, 88px);
+  padding-right: 14%;
+  outline-offset: -3px;
+}
+.sabers a[aria-current]::before {
+  content: "";
+  position: absolute;
+  left: 11%;
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+/* The hilt stays at the right edge as the blade extends left. */
+.sabers a::after {
+  content: "";
+  width: clamp(12px, 1.1vw, 16px);
+  height: 6px;
+  border-radius: 1px 2px 2px 1px;
+  background:
+    linear-gradient(90deg, #b6c5d8 3px, #171b22 3px 5px, transparent 5px),
+    repeating-linear-gradient(90deg, #121825 0 1px, transparent 1px 3px),
+    linear-gradient(#58616e, #edf4ff 30%, #697482 57%, #222937 80%, #939fae);
+}
+.sabers i {
+  /* Half of the remaining 86% gives a blade 43% of the rail width. */
+  width: 50%;
+  height: 3px;
+  border-radius: 4px 0 0 4px;
+  background: #8393aa55;
+  box-shadow: inset 0 0 0 1px #afc4db33;
+}
+.sabers i::before {
+  content: "";
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: white;
+  box-shadow: 0 0 2px 1px #82eaff, 0 0 7px 2px #009eff, 0 0 17px 3px #007aff88;
+  transform-origin: right;
+  transform: scaleX(0);
+}
+.sabers .lit i::before { transform: scaleX(1); }
+.sabers [aria-current] i { height: 5px; }
+.sabers [aria-current] i::before {
+  box-shadow: 0 0 3px 1px #a2efff, 0 0 9px 3px #00acff, 0 0 24px 6px #007affaa;
+}
+.sabers span {
+  position: absolute;
+  right: 96%;
+  padding: 7px 12px;
+  white-space: nowrap;
+  border-radius: 4px;
+  background: #080e17;
+  box-shadow: 0 2px 12px #000b;
+  opacity: 0;
+  pointer-events: none;
+}
+.sabers a:not(.dismissed):is(:hover, :focus-visible) span { opacity: 1; pointer-events: auto; }
+.sabers a:hover i { outline: 1px solid #c3e7ff; }
+@media (prefers-reduced-motion: no-preference) {
+  .sabers i::before { transition: transform .3s ease-out; }
+  .sabers .lit i::before { animation: ignite .3s ease-out; }
+  @starting-style { .sabers .lit i::before { transform: scaleX(0); } }
+  @keyframes ignite { 25% { filter: brightness(1.8); } }
+}
 .nav a, .languages a {
   display: flex;
   align-items: center;
