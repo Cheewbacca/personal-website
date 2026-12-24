@@ -1,6 +1,7 @@
 const ship = document.querySelector(".ship");
 const art = document.querySelector(".art");
-const opening = document.querySelector(".screen");
+const opening = document.getElementById("top");
+const screenElement = document.querySelector(".screen");
 const chapters = [...document.querySelectorAll(".chapter")];
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const narrow = matchMedia("(max-width: 860px)");
@@ -16,12 +17,12 @@ let lastTime = 0;
 let width, height, hold;
 
 const sabers = document.querySelector(".sabers");
-const saberLinks = chapters.slice(0, -1).map(section => {
-  const source = document.querySelector(`.nav a[href="#${section.id}"]`);
+const saberLinks = [opening, ...chapters].map(section => {
+  const source = section === opening ? back : document.querySelector(`.nav a[href="#${section.id}"]`);
   const link = document.createElement("a");
   link.href = "#" + section.id;
   const label = document.createElement("span");
-  label.textContent = (source ?? section.querySelector("h2")).textContent;
+  label.textContent = (source ?? section.querySelector("h2")).textContent.replace(/^↑\s*/, "");
   link.append(label, document.createElement("i"));
   sabers?.append(link);
   link.addEventListener("pointerenter", () => link.classList.remove("dismissed"));
@@ -30,17 +31,17 @@ const saberLinks = chapters.slice(0, -1).map(section => {
 });
 
 let chapterTops = [];
-let currentChapter = -1;
+let currentSaberIndex = -1;
 function updateSabers() {
   if (!sabers) return;
   const middle = scrollY + height / 2;
-  const index = narrow.matches || flight ? -1 : chapterTops.findLastIndex(top => top <= middle);
-  if (currentChapter === index) return;
-  currentChapter = index;
-  sabers.hidden = index < 0 || index >= saberLinks.length;
+  const index = narrow.matches || flight ? -1 : chapterTops.findLastIndex(top => top <= middle) + 1;
+  if (currentSaberIndex === index) return;
+  currentSaberIndex = index;
+  sabers.hidden = index <= 0 || index === saberLinks.length - 1;
   for (const [i, link] of saberLinks.entries()) {
     link.classList.toggle("lit", !sabers.hidden && i <= index);
-    if (i === index) link.setAttribute("aria-current", "location");
+    if (!sabers.hidden && i === index) link.setAttribute("aria-current", "location");
     else link.removeAttribute("aria-current");
   }
 }
@@ -54,7 +55,7 @@ function measure() {
   const mobile = narrow.matches;
   const desert = document.body.dataset.direction === "horizon";
   const top = document.querySelector(".header").offsetHeight;
-  hold = chapters[0].offsetTop - opening.offsetHeight;
+  hold = chapters[0].offsetTop - screenElement.offsetHeight;
   chapterTops = chapters.map(section => section.offsetTop);
   updateSabers();
   const center = mobile || !desert
@@ -275,7 +276,7 @@ addEventListener("keydown", event => {
 ship.addEventListener("webglcontextlost", measure, true);
 ship.addEventListener("webglcontextrestored", () => requestAnimationFrame(measure), true);
 const observer = new ResizeObserver(measure);
-observer.observe(document.querySelector(".screen"));
+observer.observe(screenElement);
 chapters.forEach(section => observer.observe(section));
 addEventListener("resize", measure);
 reduced.addEventListener("change", measure);

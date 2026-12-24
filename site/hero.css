@@ -91,6 +91,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline
   align-items: center;
   justify-content: flex-end;
   height: clamp(44px, 8.5vh, 88px);
+  max-height: calc(100vh / 7);
   padding-right: 14%;
   outline-offset: -3px;
 }
