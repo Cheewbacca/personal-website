@@ -4,6 +4,6 @@
 
 [itymoshenko.com](https://itymoshenko.com/) · [Українською](https://itymoshenko.com/ua/) · [LinkedIn](https://www.linkedin.com/in/cheewbacca/) · [Email](mailto:vanya.timoschenko85@gmail.com)
 
-I started in frontend development over seven years ago. At ExpoPlatform, I’ve helped build the tools people use to register for trade shows, find business partners and schedule meetings.
+I’ve spent over seven years building web applications, starting in frontend development and moving into full-stack engineering and technical leadership. My work on B2B platforms includes tools that help trade show attendees find business partners and schedule meetings.
 
-Today, as AI Tech Lead Manager, I lead a team of four and teach engineers how to work with AI coding agents. I still build features across the stack. Agents write most of my new code and tests, and I make the architectural decisions, review the changes and decide when they’re ready to ship.
+As an AI Tech Lead Manager, I lead and mentor engineers while staying hands-on with architecture, implementation and code review. I use AI agents to build and test features, and I teach engineers how to evaluate the changes those agents propose.
