@@ -1,59 +1,78 @@
-# Explicit public file list. Add new assets here before staging them.
-*
-!/.gitignore
-!/README.md
+# Dependencies and build output
+node_modules/
+/dist/
+/build/
+.wrangler/
 
-# Deployment and checks
-!/.github/
-!/.github/workflows/
-!/.github/workflows/deploy.yml
-!/.github/scripts/
-!/.github/scripts/check-site.mjs
+# Local agent files
+.scratch/
+.playwright/
+.playwright-cli/
+.taste-skill/
+/tmp/
+.claude/settings.local.json
+.claude/worktrees/
+CLAUDE.local.md
 
-# Pages and metadata
-!/site/
-!/site/index.html
-!/site/ua/
-!/site/ua/index.html
-!/site/404.html
-!/site/favicon.svg
-!/site/robots.txt
-!/site/sitemap.xml
-!/site/preview-en.jpg
-!/site/preview-uk.jpg
+# Private or local-only documents
+*.pdf
+*.doc
+*.docx
+*.odt
+*.rtf
+*.xlsx
+*.csv
+/CV*
+/[Rr]esume*
+/CONTENT*.md
+/HANDOFF*.md
+/docs/now.md
+/docs/decisions.md
 
-# Layout and animation
-!/site/hero.css
-!/site/boot.js
-!/site/site.js
-!/site/orbit.js
-!/site/courier.js
-!/site/courier-start.webp
-!/site/courier-start-mobile.webp
-!/site/dunes.webp
-!/site/horizon.webp
-!/site/ice.webp
-!/site/ice-mobile.webp
+# Local design previews
+/docs/design/preview/
 
-# Intro
-!/site/hyperdrive/
-!/site/hyperdrive/flight.css
-!/site/hyperdrive/flight.js
-!/site/hyperdrive/cockpit.webp
-!/site/hyperdrive/cockpit-mobile.webp
-!/site/hyperdrive/three/
-!/site/hyperdrive/three/scene.min.js
-!/site/hyperdrive/three/vendor/
-!/site/hyperdrive/three/vendor/LICENSE
+# Secrets
+.env
+.env.*
+!.env.example
+.dev.vars*
+.envrc
+.npmrc
+.netrc
+.pypirc
+.mcp.json
+*credentials*.json
+client_secret*.json
+service-account*.json
+secrets.*
+auth.json
+*-auth-state.json
+*-session.json
+storage-state*.json
+*.pem
+*.key
+*.pfx
+*.p12
+*.ppk
+*.jks
+*.keystore
+*.kdbx
+id_rsa*
+id_ed25519*
+id_ecdsa*
 
-# Fonts
-!/site/oswald/
-!/site/oswald/LICENSE
-!/site/oswald/oswald-cyrillic-700-normal.woff2
-!/site/oswald/oswald-latin-700-normal.woff2
-
-# Visual review tooling
-!/package.json
-!/package-lock.json
-!/.github/scripts/capture.mjs
-!/.github/visual-pr.md
+# Data, archives, logs, OS and editors
+*.sqlite
+*.sql
+*.har
+*.zip
+*.7z
+*.rar
+*.tar.gz
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/

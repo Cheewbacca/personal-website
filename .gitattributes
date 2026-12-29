@@ -1,0 +1,6 @@
+* text=auto
+*.sh text eol=lf
+site/hyperdrive/three/scene.min.js text eol=lf
+.claude/skills/** linguist-vendored
+.claude/skills/maintain-project-docs/** -linguist-vendored
+scene/vendor/** linguist-vendored
