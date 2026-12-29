@@ -11,10 +11,10 @@ git switch --no-track -c feature/<slug> origin/main
 ## Local setup
 
 Use Node 22, Chrome and GitHub CLI with `gh pr create --attach` (2.99+).
-Run `npm ci` and `npx playwright-cli install --skills=claude`.
-Install the [Caveman skill](https://github.com/JuliusBrussee/caveman/tree/95227c7c981aa64e97c2398cb3d704e2612fe4b7/skills/caveman)
-by copying its SKILL.md and the repository LICENSE to `.claude/skills/caveman/`.
-Keep both skills local.
+Run `npm ci`. The Playwright CLI and
+[Caveman](https://github.com/JuliusBrussee/caveman/tree/95227c7c981aa64e97c2398cb3d704e2612fe4b7/skills/caveman)
+skills are in `.claude/skills/`. After changing `scene/`, rebuild it as described
+in `scene/README.md` and commit the bundle.
 
 ## Visual evidence
 

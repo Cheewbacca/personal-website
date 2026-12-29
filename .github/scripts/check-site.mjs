@@ -1,12 +1,19 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { sep } from "node:path";
 
 const origin = "https://itymoshenko.com";
 const files = new Set(readdirSync("site", { recursive: true })
   .filter(path => statSync("site/" + path).isFile())
   .map(path => path.split(sep).join("/")));
+
+// Everything in site/ goes live. Extend the list when adding a new asset type.
+for (const file of files) {
+  assert(/(^|\/)LICENSE$|^robots\.txt$|\.(html|css|js|webp|jpg|svg|xml|woff2)$/.test(file)
+    && !/(^|\/)\.|^_worker\.js/.test(file), "Unexpected file in site/: " + file);
+}
+assert(!existsSync("functions"), "Cloudflare Pages would run functions/ as server code");
 
 function checkLink(source, link) {
   const url = new URL(link, origin + "/" + source);
